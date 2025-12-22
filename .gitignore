@@ -1,0 +1,96 @@
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# WordPress Core - Ignore everything except custom plugins
+wordpress/wp-admin/
+wordpress/wp-includes/
+wordpress/wp-*.php
+wordpress/xmlrpc.php
+wordpress/license.txt
+wordpress/readme.html
+wordpress/index.php
+
+# WordPress Config
+wordpress/wp-config.php
+wordpress/.htaccess
+
+# WordPress Content - Ignore default content
+wordpress/wp-content/uploads/
+wordpress/wp-content/cache/
+wordpress/wp-content/upgrade/
+wordpress/wp-content/backup-db/
+wordpress/wp-content/backups/
+wordpress/wp-content/updraft/
+wordpress/wp-content/blogs.dir/
+wordpress/wp-content/languages/
+wordpress/wp-content/advanced-cache.php
+wordpress/wp-content/wp-cache-config.php
+wordpress/wp-content/index.php
+
+# WordPress Plugins - Ignore all except our custom plugin
+wordpress/wp-content/plugins/*
+!wordpress/wp-content/plugins/vocalmeet-woo-elementor/
+
+# WordPress Themes - Ignore default themes
+wordpress/wp-content/themes/twenty*/
+wordpress/wp-content/themes/index.php
+
+# WordPress Mu-plugins
+wordpress/wp-content/mu-plugins/
+
+# SSL certificates (will be regenerated)
+ssl/*.key
+ssl/*.pem
+ssl/*.crt
+
+# Database dumps
+*.sql
+*.sql.gz
+
+# Logs
+*.log
+error_log
+access_log
+debug.log
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# Node modules
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Composer
+vendor/
+composer.lock
+
+# Docker volumes
+.docker/
+docker/logs/
+
+# MySQL data
+mysql-data/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak

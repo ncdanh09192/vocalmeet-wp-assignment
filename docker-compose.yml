@@ -1,0 +1,88 @@
+ 
+services:
+  # MySQL Database
+  db:
+    image: mysql:8.0
+    container_name: vocalmeet_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - vocalmeet_network
+    command: '--default-authentication-plugin=mysql_native_password'
+
+  # WordPress with PHP and Apache
+  wordpress:
+    image: wordpress:latest
+    container_name: vocalmeet_wordpress
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${DB_NAME}
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_DEBUG: ${WP_DEBUG}
+    volumes:
+      - ./wordpress:/var/www/html
+      - ./ssl:/etc/ssl/certs/vocalmeet
+      - ./docker/apache-ssl.conf:/etc/apache2/sites-available/default-ssl.conf
+      - ./docker/apache-default.conf:/etc/apache2/sites-available/000-default.conf
+    networks:
+      - vocalmeet_network
+    command: >
+      bash -c "
+      a2enmod ssl &&
+      a2enmod rewrite &&
+      a2ensite default-ssl &&
+      apache2-foreground
+      "
+
+  # WP-CLI for WordPress management
+  wpcli:
+    image: wordpress:cli
+    container_name: vocalmeet_wpcli
+    depends_on:
+      - db
+      - wordpress
+    volumes:
+      - ./wordpress:/var/www/html
+    networks:
+      - vocalmeet_network
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${DB_NAME}
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+    user: "33:33"  # www-data user
+
+  # phpMyAdmin (optional, for database management)
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: vocalmeet_phpmyadmin
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: db
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    networks:
+      - vocalmeet_network
+
+volumes:
+  db_data:
+
+networks:
+  vocalmeet_network:
+    driver: bridge

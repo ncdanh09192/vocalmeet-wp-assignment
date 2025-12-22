@@ -1,0 +1,145 @@
+/**
+ * VocalMeet Popup Styles
+ */
+
+.vocalmeet-popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999999;
+    justify-content: center;
+    align-items: center;
+}
+
+.vocalmeet-popup-overlay.active {
+    display: flex;
+}
+
+.vocalmeet-popup-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.vocalmeet-popup-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+    line-height: 1;
+}
+
+.vocalmeet-popup-close:hover {
+    color: #000;
+}
+
+.vocalmeet-popup-content h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.vocalmeet-popup-form .form-group {
+    margin-bottom: 15px;
+}
+
+.vocalmeet-popup-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.vocalmeet-popup-form input[type="text"],
+.vocalmeet-popup-form input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.vocalmeet-popup-form button[type="submit"] {
+    background-color: #0073aa;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.vocalmeet-popup-form button[type="submit"]:hover {
+    background-color: #005a87;
+}
+
+.vocalmeet-popup-form button[type="submit"]:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.vocalmeet-popup-message {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    display: none;
+}
+
+.vocalmeet-popup-message.success {
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.vocalmeet-popup-message.error {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}
+
+.vocalmeet-popup-message.active {
+    display: block;
+}
+
+/* Elementor panel button */
+.elementor-control-vocalmeet_create_button .elementor-control-input-wrapper {
+    text-align: center;
+}
+
+.vocalmeet-create-product-btn {
+    background-color: #93003c;
+    color: #fff;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+
+.vocalmeet-create-product-btn:hover {
+    background-color: #6d002d;
+}
+
+.vocalmeet-create-product-btn i {
+    margin-right: 5px;
+}

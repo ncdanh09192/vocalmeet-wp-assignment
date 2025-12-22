@@ -15,8 +15,30 @@ This project implements three key features:
 
 - Docker Desktop installed
 - Basic understanding of WordPress, WooCommerce, and Elementor
+- Terminal/Command line access
 
-### Setup (< 5 minutes)
+### Important Note About WordPress Files
+
+⚠️ **WordPress core files are NOT included in this repository** (they are gitignored to keep the repo clean).
+
+The setup script will automatically:
+1. Download WordPress latest version
+2. Install and configure WooCommerce & Elementor
+3. Set up the custom plugin
+4. Generate WooCommerce API credentials
+
+**What's included in the repository:**
+- ✅ Custom plugin code (`vocalmeet-woo-elementor`)
+- ✅ Docker configuration
+- ✅ Setup scripts
+- ✅ Documentation
+
+**What will be downloaded during setup:**
+- WordPress core files
+- WooCommerce plugin
+- Elementor plugin
+
+### Setup Instructions (< 5 minutes)
 
 ```bash
 # 1. Clone the repository
@@ -26,8 +48,38 @@ cd vocalmeet-wp-assignment
 # 2. Copy environment file
 cp .env.example .env
 
-# 3. Run setup script (downloads WordPress, starts Docker, installs plugins)
+# 3. Run setup script
+# This will:
+# - Download WordPress (latest version)
+# - Start Docker containers
+# - Install WooCommerce and Elementor
+# - Activate custom plugin
+# - Generate WooCommerce API credentials
 ./scripts/setup.sh
+
+# 4. Wait for setup to complete (~ 2-3 minutes)
+# You'll see: "✅ Setup complete!"
+```
+
+### Manual Setup (if script fails)
+
+```bash
+# 1. Start Docker containers
+docker-compose up -d
+
+# 2. Download WordPress
+curl -O https://wordpress.org/latest.tar.gz
+tar -xzf latest.tar.gz
+rm latest.tar.gz
+
+# 3. Install WordPress via browser
+# Visit https://localhost and follow installation wizard
+
+# 4. Install plugins via WP-CLI
+docker-compose run --rm wpcli wp plugin install woocommerce elementor --activate
+
+# 5. Activate custom plugin
+docker-compose run --rm wpcli wp plugin activate vocalmeet-woo-elementor
 ```
 
 ### Access
@@ -250,10 +302,42 @@ sudo apachectl stop  # macOS Apache
 # or modify docker-compose.yml ports: "8000:80"
 ```
 
+## 📦 Repository Structure
+
+This repository uses a **minimal approach** - only custom code is tracked:
+
+```
+vocalmeet-wp-assignment/
+├── .gitignore                          # Ignores WordPress core & plugins
+├── README.md                           # This file
+├── docker-compose.yml                  # Docker orchestration
+├── .env.example                        # Environment template
+├── scripts/
+│   ├── setup.sh                        # Automated setup script
+│   └── generate-ssl.sh                 # SSL certificate generation
+├── docker/                             # Apache configurations
+└── wordpress/
+    └── wp-content/
+        └── plugins/
+            └── vocalmeet-woo-elementor/  # ✅ Our custom plugin (tracked)
+```
+
+**Why WordPress core is not tracked:**
+- ✨ Keeps repository size small (~3MB vs ~60MB)
+- 🔄 Easy to update WordPress version
+- 🎯 Focus on custom code only
+- 📦 Standard WordPress development practice
+
+**How to get WordPress core:**
+- Run `./scripts/setup.sh` - downloads automatically
+- Or download manually from https://wordpress.org/latest.tar.gz
+
 ## 📖 Additional Documentation
 
-- See [CLAUDE.md](./CLAUDE.md) for detailed architecture and development guidelines
-- See [Plugin README](./wordpress/wp-content/plugins/vocalmeet-woo-elementor/README.md) for plugin-specific docs
+- [PROJECT_DOCUMENTATION.md](./PROJECT_DOCUMENTATION.md) - Complete technical documentation
+- [FINAL_SUMMARY.md](./FINAL_SUMMARY.md) - Project summary and features
+- [CLAUDE.md](./CLAUDE.md) - Development guidelines and architecture
+- [Plugin README](./wordpress/wp-content/plugins/vocalmeet-woo-elementor/README.md) - Plugin-specific docs
 - [WooCommerce REST API Docs](https://woocommerce.github.io/woocommerce-rest-api-docs/)
 - [Elementor Widget Development](https://developers.elementor.com/docs/widgets/)
 
